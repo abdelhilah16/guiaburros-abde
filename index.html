@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizontes — Abde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EF;
+    --ink: #1A1814;
+    --ink-muted: #6B6760;
+    --ink-faint: #B8B5B0;
+    --gold: #C4A96B;
+    --gold-light: #E8D9B8;
+    --teal: #2D6B6B;
+    --teal-light: #E0EEEE;
+    --coral: #C4614A;
+    --coral-light: #F5E8E4;
+    --border: rgba(26,24,20,0.1);
+    --border-strong: rgba(26,24,20,0.2);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .site-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .site-title span { color: var(--gold); }
+  .site-date {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+
+  /* LAYOUT */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 48px 80px;
+  }
+
+  /* NORTH STAR */
+  .north-star {
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--gold);
+    padding: 28px 36px;
+    margin-bottom: 48px;
+    background: white;
+    border-radius: 2px;
+  }
+  .north-star-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .north-star-text {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .north-star-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* PILLARS */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .pillar-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 20px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    position: relative;
+  }
+  .pillar-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .pillar-accent {
+    width: 24px;
+    height: 2px;
+    margin-bottom: 12px;
+    border-radius: 1px;
+  }
+  .pillar-card:nth-child(1) .pillar-accent { background: var(--coral); }
+  .pillar-card:nth-child(2) .pillar-accent { background: var(--teal); }
+  .pillar-card:nth-child(3) .pillar-accent { background: var(--gold); }
+  .pillar-card:nth-child(4) .pillar-accent { background: var(--ink-faint); }
+  .pillar-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .pillar-focus {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .pillar-status {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    display: inline-block;
+  }
+  .status-active { background: var(--teal-light); color: var(--teal); }
+  .status-process { background: #FEF3E2; color: #996B2A; }
+  .status-define { background: #F5F5F5; color: var(--ink-faint); }
+
+  /* HORIZONS */
+  .horizons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .horizon-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .horizon-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .horizon-badge {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .badge-1y { background: #E0EEEE; color: var(--teal); }
+  .badge-3y { background: #FEF3E2; color: #996B2A; }
+  .badge-lp { background: var(--gold-light); color: #7A6235; }
+  .horizon-title {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+  .horizon-body { padding: 16px 20px; }
+  .horizon-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .horizon-item:last-child { border-bottom: none; }
+  .horizon-item:hover { opacity: 0.7; }
+  .h-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .dot-1y { background: var(--teal); }
+  .dot-3y { background: #C4973A; }
+  .dot-lp { background: var(--gold); }
+  .h-text { font-size: 12px; color: var(--ink); line-height: 1.5; }
+  .h-area { font-size: 10px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* BUSINESS IDEAS */
+  .ideas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .idea-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 20px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .idea-card:hover { border-color: var(--border-strong); }
+  .idea-card.featured { border-color: var(--gold); border-left: 3px solid var(--gold); }
+  .idea-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+  .idea-name {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .idea-estado {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .estado-validar { background: #FEF3E2; color: #996B2A; }
+  .estado-secundario { background: #F5F5F5; color: var(--ink-faint); }
+  .estado-rampa { background: var(--teal-light); color: var(--teal); }
+  .estado-no { background: var(--coral-light); color: var(--coral); }
+  .idea-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+
+  /* DECISIONS JOURNAL */
+  .journal-section { margin-bottom: 48px; }
+  .journal-entry {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 16px 20px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .entry-date {
+    font-size: 11px;
+    color: var(--ink-faint);
+    white-space: nowrap;
+    min-width: 70px;
+    letter-spacing: 0.05em;
+  }
+  .entry-text { font-size: 13px; color: var(--ink); line-height: 1.6; flex: 1; }
+  .entry-empty {
+    font-size: 13px;
+    color: var(--ink-faint);
+    font-style: italic;
+    padding: 20px 0;
+    text-align: center;
+  }
+
+  /* ADD ENTRY FORM */
+  .add-entry {
+    background: white;
+    border: 1px dashed var(--border-strong);
+    border-radius: 2px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .add-entry textarea {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink);
+    resize: none;
+    outline: none;
+    line-height: 1.6;
+    min-height: 40px;
+  }
+  .add-entry textarea::placeholder { color: var(--ink-faint); }
+  .btn-add {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 8px 18px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .btn-add:hover { opacity: 0.75; }
+
+  /* EDIT MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,24,20,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--cream);
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    padding: 32px;
+    width: 480px;
+    max-width: 90vw;
+  }
+  .modal-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .modal textarea {
+    width: 100%;
+    border: 1px solid var(--border-strong);
+    background: white;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink);
+    padding: 12px;
+    border-radius: 2px;
+    resize: vertical;
+    outline: none;
+    line-height: 1.6;
+    min-height: 80px;
+  }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .btn-cancel {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    padding: 7px 16px;
+    font-family: var(--sans);
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 2px;
+    color: var(--ink-muted);
+  }
+  .btn-save {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 8px 18px;
+    font-family: var(--sans);
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-note { font-size: 11px; color: var(--ink-faint); letter-spacing: 0.05em; }
+
+  @media (max-width: 768px) {
+    .site-header, .main, .site-footer { padding-left: 20px; padding-right: 20px; }
+    .pillars-grid { grid-template-columns: 1fr 1fr; }
+    .horizons-grid { grid-template-columns: 1fr; }
+    .ideas-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-title">Horizontes <span>·</span> Abde</div>
+  <div class="site-date" id="current-date"></div>
+</header>
+
+<main class="main">
+
+  <!-- NORTH STAR -->
+  <div class="north-star">
+    <div class="north-star-label">Estrella del norte</div>
+    <div class="north-star-text">Construir un sistema de vida que genere libertad económica, de tiempo y de propósito.</div>
+    <div class="north-star-tags">
+      <span class="tag">Casa frente al mar</span>
+      <span class="tag">Holding de empresas</span>
+      <span class="tag">Atleta</span>
+      <span class="tag">Familia</span>
+      <span class="tag">Fe islámica</span>
+    </div>
+  </div>
+
+  <!-- PILLARS -->
+  <div class="section-label">Los 4 pilares</div>
+  <div class="pillars-grid" style="margin-bottom:48px">
+    <div class="pillar-card" onclick="editPillar(0)">
+      <div class="pillar-accent"></div>
+      <div class="pillar-name">Físico</div>
+      <div class="pillar-focus" id="pillar-0-focus">Energía alta todos los días. Fuerte, rápido y ágil.</div>
+      <span class="pillar-status status-active">Activo</span>
+    </div>
+    <div class="pillar-card" onclick="editPillar(1)">
+      <div class="pillar-accent"></div>
+      <div class="pillar-name">Mental</div>
+      <div class="pillar-focus" id="pillar-1-focus">Aprendizaje continuo. Mente en calma. Leer cada día.</div>
+      <span class="pillar-status status-active">Activo</span>
+    </div>
+    <div class="pillar-card" onclick="editPillar(2)">
+      <div class="pillar-accent"></div>
+      <div class="pillar-name">Espiritual</div>
+      <div class="pillar-focus" id="pillar-2-focus">Recuperar la práctica del islam. En proceso.</div>
+      <span class="pillar-status status-process">En proceso</span>
+    </div>
+    <div class="pillar-card" onclick="editPillar(3)">
+      <div class="pillar-accent"></div>
+      <div class="pillar-name">Emocional</div>
+      <div class="pillar-focus" id="pillar-3-focus">Salud interior. Por definir y explorar.</div>
+      <span class="pillar-status status-define">Por definir</span>
+    </div>
+  </div>
+
+  <!-- HORIZONS -->
+  <div class="section-label">Horizontes temporales</div>
+  <div class="horizons-grid">
+    <div class="horizon-card">
+      <div class="horizon-header">
+        <div>
+          <span class="horizon-badge badge-1y">1 año</span>
+          <div class="horizon-title">Sentar las bases</div>
+        </div>
+      </div>
+      <div class="horizon-body">
+        <div class="horizon-item">
+          <div class="h-dot dot-1y"></div>
+          <div><div class="h-area">Negocio</div><div class="h-text">Validar el confidencializador de PDFs con 10 clientes potenciales</div></div>
+        </div>
+        <div class="horizon-item">
+          <div class="h-dot dot-1y"></div>
+          <div><div class="h-area">Ingresos</div><div class="h-text">Aliarse con agencia de automatizaciones como rampa de lanzamiento</div></div>
+        </div>
+        <div class="horizon-item">
+          <div class="h-dot dot-1y"></div>
+          <div><div class="h-area">Físico</div><div class="h-text">Rutina mañana consistente. Entreno 4x semana.</div></div>
+        </div>
+        <div class="horizon-item">
+          <div class="h-dot dot-1y"></div>
+          <div><div class="h-area">Espiritual</div><div class="h-text">Primer paso hacia la práctica islámica regular</div></div>
+        </div>
+        <div class="horizon-item">
+          <div class="h-dot dot-1y"></div>
+          <div><div class="h-area">Mental</div><div class="h-text">Dominar automatizaciones con IA. Leer 1 libro/mes.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="horizon-card">
+      <div class="horizon-header">
+        <div>
+          <span class="horizon-badge badge-3y">3 años</span>
+          <div class="horizon-title">El sistema funciona sin ti</div>
+        </div>
+      </div>
+      <div class="horizon-body">
+        <div class="horizon-item">
+          <div class="h-dot dot-3y"></div>
+          <div><div class="h-area">Finanzas</div><div class="h-text">Ingresos pasivos reales. Más pisos alquilados. Cartera creciendo.</div></div>
+        </div>
+        <div class="horizon-item">
+          <div class="h-dot dot-3y"></div>
+          <div><div class="h-area">Negocio</div><div class="h-text">1-2 productos digitales generando ingresos sin intervención diaria</div></div>
+        </div>
+        <div class="horizon-item">
+          <div class="h-dot dot-3y"></div>
+          <div><div class="h-area">Atleta</div><div class="h-text">Maratón completado. Progreso en kickboxing y jiu-jitsu.</div></div>
+        </div>
+        <div class="horizon-item">
+          <div class="h-dot dot-3y"></div>
+          <div><div class="h-area">Vida</div><div class="h-text">Calidad de vida notablemente mejor. Práctica espiritual integrada.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="horizon-card">
+      <div class="horizon-header">
+        <div>
+          <span class="horizon-badge badge-lp">Largo plazo</span>
+          <div class="horizon-title">La vida diseñada</div>
+        </div>
+      </div>
+      <div class="horizon-body">
+        <div class="horizon-item">
+          <div class="h-dot dot-lp"></div>
+          <div><div class="h-area">La casa</div><div class="h-text">Primera línea de mar. Grande, jardín, piscina, gimnasio, despacho, rincón de lectura.</div></div>
+        </div>
+        <div class="horizon-item">
+          <div class="h-dot dot-lp"></div>
+          <div><div class="h-area">Holding</div><div class="h-text">Múltiples empresas. Delegación total. Tiempo libre real.</div></div>
+        </div>
+        <div class="horizon-item">
+          <div class="h-dot dot-lp"></div>
+          <div><div class="h-area">Atleta</div><div class="h-text">Cinturón negro kickboxing. Jiu-jitsu. Maratones. Fuerte toda la vida.</div></div>
+        </div>
+        <div class="horizon-item">
+          <div class="h-dot dot-lp"></div>
+          <div><div class="h-area">Fe y familia</div><div class="h-text">Musulmán practicante. Familia con tiempo real. Mente en paz.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUSINESS IDEAS -->
+  <div class="section-label">Ideas de negocio</div>
+  <div class="ideas-grid">
+    <div class="idea-card featured">
+      <div class="idea-header">
+        <div class="idea-name">Confidencializador de PDFs</div>
+        <span class="idea-estado estado-validar">Validar ahora</span>
+      </div>
+      <div class="idea-desc">Herramienta SaaS con IA que anonimiza datos personales en documentos. Mercado B2B: legal, RRHH, salud. Mejor opción actual — validar con 10 clientes antes de construir.</div>
+    </div>
+    <div class="idea-card">
+      <div class="idea-header">
+        <div class="idea-name">Agencia de automatizaciones</div>
+        <span class="idea-estado estado-rampa">Rampa de ingresos</span>
+      </div>
+      <div class="idea-desc">Aliarse con agencia existente para generar ingresos con IA mientras se valida el producto propio. Camino más rápido a ingresos reales.</div>
+    </div>
+    <div class="idea-card">
+      <div class="idea-header">
+        <div class="idea-name">Canal automatizado con IA</div>
+        <span class="idea-estado estado-secundario">Proyecto secundario</span>
+      </div>
+      <div class="idea-desc">Canal de contenido 100% gestionado por agentes IA. Alineado con intereses pero tarda en monetizar. Lanzar después de validar el confidencializador.</div>
+    </div>
+    <div class="idea-card">
+      <div class="idea-header">
+        <div class="idea-name">Agencia viajes moto — Marruecos</div>
+        <span class="idea-estado estado-no">No incluir</span>
+      </div>
+      <div class="idea-desc">Negocio del hermano. No incluir en plan personal. Apoyar con límites claros: rol definido, tiempo acotado, sin dinero mezclado.</div>
+    </div>
+  </div>
+
+  <!-- DECISIONS JOURNAL -->
+  <div class="journal-section">
+    <div class="section-label">Diario de decisiones</div>
+    <div id="journal-entries">
+      <div class="entry-empty">Sin entradas aún. Anota aquí tus decisiones, reflexiones y próximos pasos.</div>
+    </div>
+    <div class="add-entry">
+      <textarea id="entry-input" placeholder="Anota una decisión, reflexión o próximo paso…" rows="2"></textarea>
+      <button class="btn-add" onclick="addEntry()">Añadir</button>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-note">Última actualización: <span id="last-updated">—</span></div>
+  <div class="footer-note">abdelhilah16 · horizons</div>
+</footer>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Editar pilar</div>
+    <textarea id="modal-input" rows="3"></textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveModal()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'horizontes_abde_v1';
+
+  function getState() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : { pillars: [{},{},{},{}], entries: [] };
+  }
+
+  function saveState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    document.getElementById('last-updated').textContent = new Date().toLocaleDateString('es-ES', {day:'2-digit',month:'long',year:'numeric'});
+  }
+
+  // Date
+  document.getElementById('current-date').textContent = new Date().toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+  // Load saved pillar text
+  const state = getState();
+  const defaultFocus = [
+    'Energía alta todos los días. Fuerte, rápido y ágil.',
+    'Aprendizaje continuo. Mente en calma. Leer cada día.',
+    'Recuperar la práctica del islam. En proceso.',
+    'Salud interior. Por definir y explorar.'
+  ];
+  defaultFocus.forEach((def, i) => {
+    const saved = state.pillars[i] && state.pillars[i].focus;
+    if (saved) document.getElementById('pillar-'+i+'-focus').textContent = saved;
+  });
+
+  // Load journal
+  renderEntries();
+
+  // PILLAR EDIT
+  let editingPillar = null;
+  function editPillar(i) {
+    editingPillar = i;
+    const names = ['Físico', 'Mental', 'Espiritual', 'Emocional'];
+    document.getElementById('modal-title').textContent = 'Editar pilar · ' + names[i];
+    document.getElementById('modal-input').value = document.getElementById('pillar-'+i+'-focus').textContent;
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('modal')) {
+      document.getElementById('modal').classList.remove('open');
+      editingPillar = null;
+    }
+  }
+
+  function saveModal() {
+    if (editingPillar === null) return;
+    const val = document.getElementById('modal-input').value.trim();
+    if (!val) return;
+    document.getElementById('pillar-'+editingPillar+'-focus').textContent = val;
+    const s = getState();
+    s.pillars[editingPillar] = { focus: val };
+    saveState(s);
+    closeModal();
+  }
+
+  // JOURNAL
+  function addEntry() {
+    const input = document.getElementById('entry-input');
+    const text = input.value.trim();
+    if (!text) return;
+    const s = getState();
+    s.entries.unshift({
+      text,
+      date: new Date().toLocaleDateString('es-ES', {day:'2-digit',month:'short',year:'numeric'})
+    });
+    saveState(s);
+    input.value = '';
+    renderEntries();
+  }
+
+  function renderEntries() {
+    const s = getState();
+    const container = document.getElementById('journal-entries');
+    if (!s.entries.length) {
+      container.innerHTML = '<div class="entry-empty">Sin entradas aún. Anota aquí tus decisiones, reflexiones y próximos pasos.</div>';
+      return;
+    }
+    container.innerHTML = s.entries.map((e, i) => `
+      <div class="journal-entry">
+        <div class="entry-date">${e.date}</div>
+        <div class="entry-text">${e.text}</div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('entry-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) addEntry();
+  });
+</script>
+</body>
+</html>
